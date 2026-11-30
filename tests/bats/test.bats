@@ -765,15 +765,15 @@
     [ "$status" -eq 0 ]
     run kubectl apply -f files/statefulset.pvc-annotation.yaml --wait --grace-period=0 --timeout=40s
     [ "$status" -eq 0 ]
-    run kubectl wait --for=condition=ready pod -l app=nginx-pvc-annotation --timeout=30s
+    run kubectl rollout status statefulset/nginx-pvc-annotation --timeout=60s
     [ "$status" -eq 0 ]
     run kubectl apply -f files/statefulset.pod-annotation.yaml --wait --grace-period=0 --timeout=40s
     [ "$status" -eq 0 ]
-    run kubectl wait --for=condition=ready pod -l app=nginx-pod-annotation --timeout=30s
+    run kubectl rollout status statefulset/nginx-pod-annotation --timeout=60s
     [ "$status" -eq 0 ]
     run kubectl apply -f files/statefulset.no-annotation.yaml --wait --grace-period=0 --timeout=40s
     [ "$status" -eq 0 ]
-    run kubectl wait --for=condition=ready pod -l app=nginx-no-annotation --timeout=30s
+    run kubectl rollout status statefulset/nginx-no-annotation --timeout=60s
     [ "$status" -eq 0 ]
     run kubectl uncordon csi-driver-lvm-worker
     [ "$status" -eq 0 ]
@@ -819,6 +819,8 @@
     [ "$status" -eq 0 ]
 
     run kubectl uncordon csi-driver-lvm-worker2
+    [ "$status" -eq 0 ]
+    run kubectl uncordon csi-driver-lvm-worker
     [ "$status" -eq 0 ]
 }
 
