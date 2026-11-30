@@ -48,6 +48,9 @@ rules:
   - apiGroups: ["storage.k8s.io"]
     resources: ["csistoragecapacities"]
     verbs: ["get", "list", "watch", "update", "patch", "create", "delete"]
+  - apiGroups: ["storage.k8s.io"]
+    resources: ["volumeattributesclasses"]
+    verbs: ["get", "list", "watch"]
 ---
 kind: ClusterRoleBinding
 apiVersion: rbac.authorization.k8s.io/v1
@@ -184,7 +187,6 @@ spec:
         args:
           - -v=5
           - --csi-address=/csi/csi.sock
-          - --feature-gates=Topology=true
           - --node-deployment
           - --enable-capacity
           - --strict-topology

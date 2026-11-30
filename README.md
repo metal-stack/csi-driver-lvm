@@ -30,6 +30,8 @@ To use this functionality, the following is needed:
 
 **For convenience, helm charts for installation are synced to a separate repository called [helm-charts](https://github.com/metal-stack/helm-charts). The source for this chart is located in the `charts` folder.**
 
+The helm chart requires Kubernetes v1.24 or newer, because the bundled csi-provisioner sidecar only supports the `storage.k8s.io/v1` CSIStorageCapacity API.
+
 You have to set the `devicePattern` for your hardware to specify which disks should be used to create the volume group.
 
 ```bash
